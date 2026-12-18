@@ -1,0 +1,3 @@
+photocraft-parts 1
+photocraft-web-7df308690d0500c7.part-aa
+photocraft-web-7df308690d0500c7.part-ab
