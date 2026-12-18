@@ -3,11 +3,19 @@
 <head>
   <meta charset="utf-8">
   <script>
-    // First visit: start in Farsi, the language this page demonstrates. The app's
-    // Preferences › Interface › Language, saved under the same key, override this.
+    // Start in Farsi, the language this page demonstrates: a saved preference is kept, but an
+    // English Auto (or nothing yet) becomes Farsi. The app's Preferences › Interface › Language
+    // writes the same key, and an explicit choice other than Auto is left alone.
     try {
-      if (!localStorage.getItem('photocraft.preferences')) {
-        localStorage.setItem('photocraft.preferences', JSON.stringify({interface: {language: 'fa'}}));
+      var key = 'photocraft.preferences';
+      var prefs = {};
+      try { prefs = JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { prefs = {}; }
+      if (typeof prefs !== 'object' || prefs === null) prefs = {};
+      var iface = typeof prefs.interface === 'object' && prefs.interface !== null ? prefs.interface : {};
+      if (!iface.language || iface.language === 'auto') {
+        iface.language = 'fa';
+        prefs.interface = iface;
+        localStorage.setItem(key, JSON.stringify(prefs));
       }
     } catch (e) {}
   </script>
