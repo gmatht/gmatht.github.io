@@ -74,10 +74,11 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     <p>Changes since the last save in this tab can't be recovered. <a href="">Reload</a> to start again.</p>
     <p id="photocraft_stopped_detail"></p>
   </div>
+
   <script>
     // The wasm app owns the real translations; this line shows before it starts. Word it in the
     // saved interface language, or the browser's before anything is saved, for the languages the
-    // page knows (English is the markup's own). Runs before the deferred module script.
+    // page knows (English is the markup's own).
     (function () {
       var language = '';
       try {
@@ -87,8 +88,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
       if (!language || language === 'auto') language = (navigator.languages && navigator.languages[0]) || navigator.language || '';
       if (String(language).toLowerCase().indexOf('fa') === 0) {
         var text = document.getElementById('photocraft_loading_text');
-        text.textContent = 'در حال بارگذاری PhotoCraft…';
-        text.dir = 'rtl';
+        if (text) { text.textContent = 'در حال بارگذاری PhotoCraft…'; text.dir = 'rtl'; }
       }
     })();
   </script>
