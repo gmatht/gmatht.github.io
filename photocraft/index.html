@@ -2,6 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+    // First visit: start in Farsi, the language this page demonstrates. The app's
+    // Preferences › Interface › Language, saved under the same key, override this.
+    try {
+      if (!localStorage.getItem('photocraft.preferences')) {
+        localStorage.setItem('photocraft.preferences', JSON.stringify({interface: {language: 'fa'}}));
+      }
+    } catch (e) {}
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
   <title>PhotoCraft</title>
   
