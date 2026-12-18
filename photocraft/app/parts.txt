@@ -1,3 +1,3 @@
 photocraft-parts 1
-photocraft-web-b23ae149b1684bd0.part-aa
-photocraft-web-b23ae149b1684bd0.part-ab
+photocraft-web-724d73e6986f97ce.part-aa
+photocraft-web-724d73e6986f97ce.part-ab
